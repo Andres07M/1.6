@@ -223,7 +223,7 @@ let heartCount = 0;
 function spawnHeart() {
   if (!hearts) return;
   // cap to avoid heavy DOM
-  if (heartCount > 34) return;
+  if (heartCount > 14) return;
   heartCount++;
   const el = document.createElement('div');
   el.className = 'heart';
@@ -242,8 +242,8 @@ function spawnHeart() {
     heartCount = Math.max(0, heartCount - 1);
   }, { once:true });
 }
-setInterval(spawnHeart, 900);
-for (let i=0;i<12;i++) setTimeout(spawnHeart, i*180);
+setInterval(spawnHeart, 2200);
+for (let i=0;i<6;i++) setTimeout(spawnHeart, i*320);
 
 // --- Comets (improved shooting star) ---
 function spawnComet() {
